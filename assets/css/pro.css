@@ -101,3 +101,9 @@
 .pro-plan.current { border-color: var(--cyan); }
 .pro-plan.current i { background: var(--cyan); color: #04141a; }
 @media (max-width: 560px) { .pro-plans { grid-template-columns: 1fr; } .pro-plan strong { font-size: 32px; } }
+/* Owner VIP (HSW365 owner login) */
+.btn.pro.vip { background: linear-gradient(135deg, rgba(34,211,238,.2), rgba(168,85,247,.32)); color: #f3e8ff; border-color: rgba(34,211,238,.55); }
+.btn.pro.vip:hover:not([disabled]) { background: linear-gradient(135deg, rgba(34,211,238,.3), rgba(168,85,247,.45)); }
+#btnOwner.on { border-color: rgba(34,211,238,.55); color: #a5f3fc; }
+@media (max-width: 720px) { .topbar-actions { flex-wrap: wrap; justify-content: flex-end; } }
+html:not(.hsw-owner) [data-hsw-vip] { display: none !important; }
