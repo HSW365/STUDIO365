@@ -5,7 +5,7 @@ import * as Edit from './edit.js';
 import { initConsole, rebuildConsole, syncConsole, selectStrip, kickMeters, initEq, drawEq, selectBand, selectedBand, EQ_BANDS, CHANNELS } from './console.js';
 import { vocalBeatBalance, BALANCE_TARGET } from './check.js';
 import * as Store from './store.js';
-import { initPro, isPro, isMember, planName, requirePro, openPro, FREE_PROJECTS } from './pro.js?v=20261023';
+import { initPro, isPro, isMember, isOwner, planLabel, requirePro, openPro, FREE_PROJECTS } from './pro.js?v=20261124';
 import { PRESETS } from './presets.js';
 import * as Pack from './pack.js';
 import { work, cancelJobs, isCancel } from './jobs.js';
@@ -2217,9 +2217,12 @@ function applyPreset(id) {
 function onProChange() {
   document.body.classList.toggle('is-pro', isPro());
   const b = $('btnPro');
-  b.textContent = isMember() ? planName() : 'Plans';
+  b.textContent = isMember() ? planLabel() : 'Plans';
   b.classList.toggle('on', isMember());
-  b.title = isMember() ? `Your ${planName()} plan` : `First ${FREE_PROJECTS} projects free. Plans from $15 a month.`;
+  b.classList.toggle('vip', isOwner());
+  const o = $('btnOwner');
+  if (o) { o.classList.toggle('on', !!window.HSW_OWNER); o.title = window.HSW_OWNER ? 'Owner mode is on' : 'Owner login'; }
+  b.title = isOwner() ? 'Owner VIP all access: every plan feature, unlimited projects' : isMember() ? `Your ${planLabel()} plan` : `First ${FREE_PROJECTS} projects free. Plans from $15 a month.`;
   updateBeatUi(); renderKeys();
   if (P.beat || P.takes.length) scheduleTune(0);
 }

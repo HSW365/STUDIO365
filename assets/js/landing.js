@@ -1,5 +1,5 @@
 // HSW365studio landing: live A/B pitch-correction demo, Pro checkout, nav state.
-import { initPro, openPro, planName } from './pro.js?v=20261023';
+import { initPro, openPro, planName, isOwner } from './pro.js?v=20261124';
 const $ = (id) => document.getElementById(id);
 const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 const A_MINOR = [0, 2, 3, 5, 7, 8, 10].map((p) => (p + 9) % 12);
@@ -242,6 +242,13 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && pla
 
 // ---------------------------------------------------------------- Pro
 const paintPro = (st) => {
+  document.querySelectorAll('[data-owner]').forEach((b) => { b.textContent = window.HSW_OWNER ? 'VIP · Owner' : 'Owner login'; });
+  if (isOwner()) {
+    $('btnGoPro').textContent = 'VIP · Owner: everything is unlocked. Open the studio';
+    $('btnHaveKey').hidden = true;
+    $('proNote').textContent = 'Owner all access is on for this device: every plan feature, unlimited projects, no billing.';
+    return;
+  }
   $('btnGoPro').textContent = st.pro ? `You are on ${planName()}. Open the studio` : 'Start your 3 free projects';
   $('btnHaveKey').hidden = !!st.pro;
   if (st.pro) $('proNote').textContent = `${planName()} is on for this device until ${new Date(st.expires).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}.`;

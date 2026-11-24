@@ -51,6 +51,10 @@ async function ownerCheck() {
   return !!code && (await sha256(code)) === cfg.OWNER_HASH;
 }
 export const isOwner = () => !!state.owner;
+// HSW365 Owner login (owner-login.js): PIN sign-in gives the owner every plan feature, unlimited projects, no billing.
+const hswOwner = () => !!window.HSW_OWNER;
+export const planLabel = () => (state.owner ? 'VIP · Owner' : planName());
+window.addEventListener('hsw-owner', () => { refresh(); });
 
 // One-step join (HSW365 Join): a member who signed up and paid in the app counts like a key holder.
 function joinState() {
@@ -60,7 +64,7 @@ function joinState() {
   return { pro: true, plan: ['starter', 'plus', 'pro'].includes(j.plan) ? j.plan : 'pro', email: j.email, expires: exp, daysLeft: Math.ceil((exp - Date.now()) / 864e5), joined: true };
 }
 async function refresh() {
-  state = (await ownerCheck()) ? { pro: true, plan: 'pro', owner: true } : await License.status();
+  state = (hswOwner() || (await ownerCheck())) ? { pro: true, plan: 'pro', owner: true } : await License.status();
   if (!state.pro) state = joinState() || state;
   listeners.forEach((fn) => { try { fn(state); } catch (e) { console.error(e); } });
   paint();
@@ -184,6 +188,14 @@ function paint() {
   $('proBuy').hidden = active;
   $('proActive').hidden = !active;
   $('proKeyLabel').textContent = state.pro ? 'Got a new key? Paste it to extend or change plan.' : 'Already have a key?';
+  $('proRenew').hidden = $('proRemove').hidden = !!state.owner;
+  dlg.querySelector('.pro-key').hidden = !!state.owner;
+  if (state.owner) {
+    $('proTitle').textContent = 'VIP · Owner';
+    $('proBadge').textContent = 'VIP · Owner all access';
+    $('proActiveText').textContent = 'You are signed in as the owner. Every plan feature is on with no project limit: Mix AI, Tune Pro, vocal stacks and harmonies, every preset, the A&R365 record check, release packs and session backups. Nothing to buy, nothing bills.';
+    return;
+  }
   dlg.querySelectorAll('.pro-plan').forEach((a) => a.classList.toggle('current', state.pro && a.dataset.plan === planId()));
   if (state.pro) {
     $('proTitle').textContent = forceBuy ? 'Add a month or change plan' : `You are on ${planName()}`;
