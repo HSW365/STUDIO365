@@ -4,3 +4,14 @@
 node_modules/
 studio365-owner-key*.json
 *.studio365
+.env.*
+*.pem
+*.key
+*.p12
+*.p8
+*.mobileprovision
+*.keystore
+*.jks
+service-account*.json
+secrets/
+*.sqlite
