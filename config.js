@@ -2,7 +2,7 @@
 // Never put the owner key file, Supabase service-role keys, or any other secret here.
 window.STUDIO365_CONFIG = {
   PRODUCT_NAME: "HSW365studio",
-  CONTACT_EMAIL: "hsw365media@gmail.com",
+  CONTACT_EMAIL: "info@hsw365.net",
 
   // ---- Plans, sold on the Shopify store --------------------------------------------
   // Change a price in Shopify AND here. Each purchase is one month; the key maker (admin.html) issues the key.
