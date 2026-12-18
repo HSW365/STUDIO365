@@ -20,6 +20,15 @@ export const PRESETS = [
     mix: { hpf: 120, body: -1.5, presence: 4, air: 5, sibilance: 5, comp: 70, warmth: 25, reverb: 24, delay: 18, gate: 0 },
   },
   {
+    id: 'onebox', name: 'One Box vocal chain', pro: true,
+    about: 'The whole chain in one pick: gate, 75 Hz low cut, opto compressor (-21 dB, 2.4:1, 28/210 ms), 6 kHz de-esser, a little air, a soft room.',
+    tune: { speedMs: 40, amount: 85, keepVibrato: 60 },
+    mix: { gate: 31, hpf: 75, body: 0, mud: -0.5, mudHz: 300, presence: 0, air: 1, sibilance: 2.6, deessHz: 6000,
+      compOn: true, compThr: -21, compRatio: 2.4, compAtk: 28, compRel: 210, compMakeup: 3.8,
+      warmth: 0, reverb: 28, revDecay: 1.6, revPre: 18, revTone: 8000, revLowCut: 250, delay: 0, glue: 30 },
+    stack: { double: 0, harmony: 'off', harmonyLevel: 40 },
+  },
+  {
     id: 'rnb', name: 'R&B silk', pro: true,
     about: 'Smooth and airy with your vibrato kept, a long reverb and a soft third above.',
     tune: { speedMs: 60, amount: 85, keepVibrato: 80 },

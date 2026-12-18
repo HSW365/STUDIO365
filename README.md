@@ -39,7 +39,7 @@ Talk to the mix. Everything runs in the browser, with no API key and no per-use 
 - **Prompt box and voice**: type or tap the mic and say it: "more air", "remove the reverb and delay", "set the key to C minor", "make it sound like Drake", "add the demon effect", "hard tune", "make it wider". Voice uses the browser's built-in speech recognition (Chrome, Edge, Safari).
 - **What do you hear?**: measures the vocal (level, peaks, room noise, low-mid mud, presence, harshness, air, level against the beat) and lists what to fix, with a one-tap Fix these.
 - **Fix it (auto mix)**: reads the beat's key, cleans, shapes tone, levels, de-esses, tunes to the key, sets space for the voice's role and balances the vocal to the beat, with step-by-step progress.
-- **Styles**: eleven starting chains (melodic trap, demon voice, close and dry rap, smooth R&B, polished pop, intimate whisper, stadium hook, robot, lo-fi tape, telephone, deep narrator). Artist names in a prompt point at the closest style. These are settings, not copies of anyone's voice.
+- **Styles**: twelve starting chains (One Box vocal chain, melodic trap, demon voice, close and dry rap, smooth R&B, polished pop, intimate whisper, stadium hook, robot, lo-fi tape, telephone, deep narrator). Artist names in a prompt point at the closest style. These are settings, not copies of anyone's voice.
 - **Role**: lead, rap verse, ad-libs, backing, spoken word set where the vocal sits first.
 - **Simple and Advanced**: Simple has quick asks and five smart macros (air, presence, body, reverb, delay). Advanced shows the whole chain in signal order with a bypass switch on each piece.
 - **Undo, redo and Compare**: every Mix AI change can be undone, and Compare flips between where you started and now.
@@ -48,7 +48,7 @@ Talk to the mix. Everything runs in the browser, with no API key and no per-use 
 
 - **Tune Pro**: humanize, flex (leaves bends alone), note glide, transpose, voice character (formant), fine tune, a keyboard to pick exactly which notes the tuning may land on, and a pitch editor where each note is a block you drag to a new pitch or leave untuned.
 - **Vocal stacks**: wide doubles and an in-key harmony voice generated from the lead take, plus any other take stacked under the lead with its own level and pan.
-- **Six more presets** (three are free).
+- **Seven more presets** (three are free), including the One Box vocal chain.
 - **A&R365 record check**: scores the finished record and the raw take (loudness, peaks, limiting, clipping, room noise, pitch, vocal-to-beat balance, mono, length) with one-click fixes.
 - **Release pack**: one ZIP with 24-bit master, 16-bit 44.1 kHz master, tagged MP3 320 with cover, 3000 px cover and a release sheet.
 - **Session backup**: save a whole session to a `.studio365` file and open it on another computer.
@@ -60,7 +60,7 @@ The first 3 projects on a device are free (`FREE_PROJECTS` in `config.js`). Afte
 | Plan | Price | Adds |
 | --- | --- | --- |
 | Starter | $15 | Unlimited projects, the full studio |
-| Plus | $20 | Mix AI, Tune Pro, vocal stacks and harmonies, six more presets |
+| Plus | $20 | Mix AI, Tune Pro, vocal stacks and harmonies, seven more presets |
 | Pro | $25 | A&R365 record check, release pack, session backup |
 
 There is no server. A key is a short signed note (email, plan, end date). The site holds only the public half of the signing key, so it can check a key but nobody can make one from the page source.

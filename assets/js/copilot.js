@@ -56,6 +56,15 @@ export const STYLES = [
     stack: { double: 30, harmony: 'off', harmonyLevel: 40 },
   },
   {
+    id: 'onebox', name: 'One Box vocal chain', about: 'The whole chain in one pick: gate, low cut, opto compressor, de-esser, a little air, a soft room and the limiter.',
+    aka: ['one box', 'onebox', 'whole vocal chain', 'vocal chain', 'one knob chain'],
+    tune: { speedMs: 40, amount: 85, keepVibrato: 60 },
+    mix: { gate: 31, hpf: 75, body: 0, mud: -0.5, mudHz: 300, presence: 0, air: 1, sibilance: 2.6, deessHz: 6000,
+      compOn: true, compThr: -21, compRatio: 2.4, compAtk: 28, compRel: 210, compMakeup: 3.8,
+      warmth: 0, reverb: 28, revDecay: 1.6, revPre: 18, revTone: 8000, revLowCut: 250, delay: 0, glue: 30 },
+    stack: { double: 0, harmony: 'off', harmonyLevel: 40 },
+  },
+  {
     id: 'rnb', name: 'Smooth R&B', about: 'Silky and airy with the vibrato kept, a long room and a soft third above.',
     aka: ['the weeknd', 'weeknd', 'bruno mars', 'sza', 'frank ocean', 'usher', 'chris brown', 'r&b', 'rnb'],
     tune: { speedMs: 60, amount: 85, keepVibrato: 80 },
